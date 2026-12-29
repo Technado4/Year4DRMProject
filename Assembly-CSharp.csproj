@@ -48,6 +48,7 @@
   <ItemGroup>
     <Compile Include="Assets\DRMScript.cs" />
     <Compile Include="Assets\SimpleDRMTest.cs" />
+    <Compile Include="Assets\PlayerControls.cs" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Overlay.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile-2-Pass.shader" />
@@ -855,6 +856,9 @@
     <Reference Include="Unity.InternalAPIEditorBridge.001">
       <HintPath>C:\Users\seana\OneDrive\Documents\Year4DRMProject\Library\ScriptAssemblies\Unity.InternalAPIEditorBridge.001.dll</HintPath>
     </Reference>
+    <Reference Include="Unity.Splines.Editor">
+      <HintPath>C:\Users\seana\OneDrive\Documents\Year4DRMProject\Library\ScriptAssemblies\Unity.Splines.Editor.dll</HintPath>
+    </Reference>
     <Reference Include="Unity.RenderPipelines.Universal.Editor">
       <HintPath>C:\Users\seana\OneDrive\Documents\Year4DRMProject\Library\ScriptAssemblies\Unity.RenderPipelines.Universal.Editor.dll</HintPath>
     </Reference>
@@ -894,8 +898,14 @@
     <Reference Include="Unity.Mathematics.Editor">
       <HintPath>C:\Users\seana\OneDrive\Documents\Year4DRMProject\Library\ScriptAssemblies\Unity.Mathematics.Editor.dll</HintPath>
     </Reference>
+    <Reference Include="Unity.Cinemachine.Editor">
+      <HintPath>C:\Users\seana\OneDrive\Documents\Year4DRMProject\Library\ScriptAssemblies\Unity.Cinemachine.Editor.dll</HintPath>
+    </Reference>
     <Reference Include="Unity.2D.Aseprite.Common">
       <HintPath>C:\Users\seana\OneDrive\Documents\Year4DRMProject\Library\ScriptAssemblies\Unity.2D.Aseprite.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Cinemachine">
+      <HintPath>C:\Users\seana\OneDrive\Documents\Year4DRMProject\Library\ScriptAssemblies\Unity.Cinemachine.dll</HintPath>
     </Reference>
     <Reference Include="Unity.Rendering.LightTransport.Editor">
       <HintPath>C:\Users\seana\OneDrive\Documents\Year4DRMProject\Library\ScriptAssemblies\Unity.Rendering.LightTransport.Editor.dll</HintPath>
@@ -1016,6 +1026,12 @@
     </Reference>
     <Reference Include="Unity.InputSystem">
       <HintPath>C:\Users\seana\OneDrive\Documents\Year4DRMProject\Library\ScriptAssemblies\Unity.InputSystem.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Settings.Editor">
+      <HintPath>C:\Users\seana\OneDrive\Documents\Year4DRMProject\Library\ScriptAssemblies\Unity.Settings.Editor.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Splines">
+      <HintPath>C:\Users\seana\OneDrive\Documents\Year4DRMProject\Library\ScriptAssemblies\Unity.Splines.dll</HintPath>
     </Reference>
     <Reference Include="UnityEditor.UI">
       <HintPath>C:\Users\seana\OneDrive\Documents\Year4DRMProject\Library\ScriptAssemblies\UnityEditor.UI.dll</HintPath>
