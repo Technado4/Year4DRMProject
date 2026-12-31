@@ -21,7 +21,9 @@ public class PlayerControls : MonoBehaviour
     public int jumpFrames;
     public LayerMask groundMask;
     public LayerMask interactableMask;
-    public bool slow;
+    public bool holdingBox;
+
+    public GameObject box;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -37,7 +39,7 @@ public class PlayerControls : MonoBehaviour
         direction = Convert.ToInt32(right) - Convert.ToInt32(left); 
         
         xspd = direction*playerSpeed;
-        if (slow)
+        if (holdingBox)
         {
             xspd *= 0.7f;
         }
@@ -48,7 +50,7 @@ public class PlayerControls : MonoBehaviour
             if (jumpFramesLeft > 0)
             {
                 yspd = jumpForce;
-                if (slow)
+                if (holdingBox)
                 {
                     yspd *= 0.7f;
                 }
@@ -61,7 +63,7 @@ public class PlayerControls : MonoBehaviour
             lastDirection = direction;
         }
 
-        if (slow)
+        if (holdingBox)
         {
             rb.gravityScale = 1.5f;
         }
@@ -89,23 +91,36 @@ public class PlayerControls : MonoBehaviour
         return false;
     }
     
-    private bool isInteractable()
+    
+    public void OnInteract()
     {
-        RaycastHit2D ray;
-        if (lastDirection == 1)
+        if (holdingBox)
         {
-            ray = Physics2D.Raycast(transform.position, Vector2.right, 1f, interactableMask);
+            GameObject newBox = Instantiate(box, new Vector2(transform.position.x+(lastDirection*0.5f), transform.position.y), Quaternion.identity);
+            newBox.GetComponent<Rigidbody2D>().linearVelocity = new Vector2(xspd+(2*lastDirection), yspd+2);
+            holdingBox = false;
         }
         else
         {
-            ray = Physics2D.Raycast(transform.position, Vector2.left, 1f, interactableMask);
+            RaycastHit2D ray;
+            if (lastDirection == 1)
+            {
+                ray = Physics2D.Raycast(transform.position, Vector2.right, 1f, interactableMask);
+            }
+            else
+            {
+                ray = Physics2D.Raycast(transform.position, Vector2.left, 1f, interactableMask);
+            }
+        
+            if (ray.collider != null)
+            {
+                if (ray.collider.tag == "Box")
+                {
+                    holdingBox = true;
+                    Destroy(ray.collider.gameObject);
+                }
+            }
         }
         
-
-        if (ray.collider != null)
-        {
-            return true;
-        }
-        return false;
     }
 }
