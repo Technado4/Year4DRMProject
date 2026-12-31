@@ -24,6 +24,7 @@ public class PlayerControls : MonoBehaviour
     public bool holdingBox;
 
     public GameObject box;
+    public MoneyManager moneyManager;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -96,9 +97,31 @@ public class PlayerControls : MonoBehaviour
     {
         if (holdingBox)
         {
-            GameObject newBox = Instantiate(box, new Vector2(transform.position.x+(lastDirection*0.5f), transform.position.y), Quaternion.identity);
-            newBox.GetComponent<Rigidbody2D>().linearVelocity = new Vector2(xspd+(2*lastDirection), yspd+2);
-            holdingBox = false;
+           
+            RaycastHit2D ray;
+            if (lastDirection == 1)
+            {
+                ray = Physics2D.Raycast(transform.position, Vector2.right, 1f, interactableMask);
+            }
+            else
+            {
+                ray = Physics2D.Raycast(transform.position, Vector2.left, 1f, interactableMask);
+            }
+        
+            if (ray.collider != null)
+            {
+                if (ray.collider.tag == "Stand")
+                {
+                    holdingBox = false; 
+                    moneyManager.money += ray.collider.gameObject.GetComponent<StandPrices>().standPrice;
+                }
+            }
+            else
+            {
+                GameObject newBox = Instantiate(box, new Vector2(transform.position.x+(lastDirection*0.5f), transform.position.y), Quaternion.identity);
+                newBox.GetComponent<Rigidbody2D>().linearVelocity = new Vector2(xspd+(2*lastDirection), yspd+2);
+                holdingBox = false; 
+            }
         }
         else
         {
