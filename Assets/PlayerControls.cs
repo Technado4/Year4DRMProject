@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -25,6 +26,8 @@ public class PlayerControls : MonoBehaviour
 
     public GameObject box;
     public MoneyManager moneyManager;
+
+    private int boxType;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -112,14 +115,19 @@ public class PlayerControls : MonoBehaviour
             {
                 if (ray.collider.tag == "Stand")
                 {
-                    holdingBox = false; 
-                    moneyManager.money += ray.collider.gameObject.GetComponent<StandPrices>().standPrice;
+                    if (ray.collider.GetComponent<StandPrices>().acceptedBoxes.Contains(boxType))
+                    {
+                        holdingBox = false; 
+                        moneyManager.money += ray.collider.gameObject.GetComponent<StandPrices>().standPrices[boxType-1];
+                    }
+                    
                 }
             }
             else
             {
                 GameObject newBox = Instantiate(box, new Vector2(transform.position.x+(lastDirection*0.5f), transform.position.y), Quaternion.identity);
                 newBox.GetComponent<Rigidbody2D>().linearVelocity = new Vector2(xspd+(2*lastDirection), yspd+2);
+                newBox.GetComponent<BoxScript>().boxType = boxType;
                 holdingBox = false; 
             }
         }
@@ -140,6 +148,7 @@ public class PlayerControls : MonoBehaviour
                 if (ray.collider.tag == "Box")
                 {
                     holdingBox = true;
+                    boxType = ray.collider.gameObject.GetComponent<BoxScript>().boxType;
                     Destroy(ray.collider.gameObject);
                 }
             }

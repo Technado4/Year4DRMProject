@@ -2,7 +2,9 @@ using UnityEngine;
 
 public class StandPrices : MonoBehaviour
 {
-    public float standPrice;
+    public float[] standPrices;
+
+    public int[] acceptedBoxes;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

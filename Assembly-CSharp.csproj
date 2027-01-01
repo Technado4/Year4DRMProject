@@ -48,6 +48,7 @@
   <ItemGroup>
     <Compile Include="Assets\DRMScript.cs" />
     <Compile Include="Assets\MoneyManager.cs" />
+    <Compile Include="Assets\BoxScript.cs" />
     <Compile Include="Assets\StandPrices.cs" />
     <Compile Include="Assets\SimpleDRMTest.cs" />
     <Compile Include="Assets\PlayerControls.cs" />
